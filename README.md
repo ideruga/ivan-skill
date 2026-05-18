@@ -26,13 +26,13 @@ Human checkpoints exist after phases 1, 3, 4, and 7.
 ### From Git URL (recommended)
 
 ```bash
-kimi plugin install https://github.com/<your-username>/ivan-skill.git
+kimi plugin install https://github.com/ideruga/ivan-skill.git
 ```
 
 ### From local clone
 
 ```bash
-git clone https://github.com/<your-username>/ivan-skill.git
+git clone https://github.com/ideruga/ivan-skill.git
 cd ivan-skill
 kimi plugin install .
 ```
