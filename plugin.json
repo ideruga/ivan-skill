@@ -1,0 +1,36 @@
+{
+  "name": "ivan",
+  "version": "1.0.0",
+  "description": "Ivan full development cycle plugin — branch, spec, implement, PR",
+  "tools": [
+    {
+      "name": "ivan_create_branch",
+      "description": "Creates a feature branch for an issue, pushing it to origin. Idempotent — safe to call if branch exists.",
+      "command": ["bash", "scripts/create_branch.sh"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_number": { "type": "string", "description": "Issue number (e.g. 12)" },
+          "title_slug": { "type": "string", "description": "Short kebab-case title (e.g. add-user-auth)" },
+          "base_branch": { "type": "string", "description": "Base branch, defaults to main" }
+        },
+        "required": ["issue_number", "title_slug"]
+      }
+    },
+    {
+      "name": "ivan_open_pr",
+      "description": "Pushes the current branch and opens a GitHub PR using gh CLI.",
+      "command": ["bash", "scripts/open_pr.sh"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "base_branch": { "type": "string", "description": "Target branch, defaults to main" },
+          "draft": { "type": "boolean", "description": "Open as draft PR" }
+        },
+        "required": ["title", "body"]
+      }
+    }
+  ]
+}
