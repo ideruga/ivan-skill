@@ -4,6 +4,27 @@ This file contains the full subagent prompts, error-handling logic, and fallback
 
 ---
 
+## Pre-flight Checks
+
+Before starting Phase 1, verify the environment is ready. If any check fails, surface the failure to the user immediately with the suggested fix.
+
+1. **GitHub CLI authentication**
+   - Command: `gh auth status`
+   - Expected: returns exit code 0
+   - Fix: `gh auth login`
+
+2. **MCP servers available**
+   - Command: `kimi mcp list`
+   - Expected: shows `github` (and `jira` if a Jira ticket was detected)
+   - Fix: Start the missing MCP server(s) or check `~/.kimi/mcp.json`
+
+3. **Git remote configured**
+   - Command: `git remote -v`
+   - Expected: shows an `origin` remote
+   - Fix: `git remote add origin <url>`
+
+---
+
 ## Ticket Source Detection
 
 Parse `$ARGUMENTS` (the text the user typed after `/flow:ivan`):

@@ -7,6 +7,9 @@ description: |
   opens a PR. Invoke with: /flow:ivan <ticket reference and project>
 type: flow
 compatibility: git, gh CLI >= 2.0, GitHub MCP server recommended; Git Bash required on Windows
+metadata:
+  version: "1.0.0"
+  author: "<repo-owner>"
 ---
 
 # Ivan — Full Development Cycle Agent
