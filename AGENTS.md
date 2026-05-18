@@ -4,28 +4,29 @@
 
 ## Project Overview
 
-This repository contains the design specification for **Ivan** — a Kimi Code CLI skill (and optional plugin) that automates the full software development lifecycle from ticket reading to merged-ready PR.
+This repository contains **Ivan** — a Kimi Code CLI skill (and optional plugin) that automates the full software development lifecycle from ticket reading to merged-ready PR.
 
-At the time of writing, the repository is **spec-only**. It contains a single comprehensive design document and has no executable build artifacts, package manifests, or CI configuration yet.
+The repo is a complete, installable plugin with executable artifacts, reference templates, and documentation. It is no longer spec-only.
 
 ## Current Repository State
 
 ```
 ivan-skill/
-├── .git/                          # Fresh Git repository
-└── spec/
-    └── Ivan  Building a Full Dev-Cycle Skill for Kimi Code.md
+├── .gitattributes              # Enforces LF line endings for .sh and .md
+├── AGENTS.md                   # This file
+├── README.md                   # GitHub-visible overview
+├── plugin.json                 # Tool declarations (ivan_create_branch, ivan_open_pr)
+├── SKILL.md                    # Flow skill definition with Mermaid diagram
+├── scripts/
+│   ├── create_branch.sh        # Idempotent branch creation
+│   └── open_pr.sh              # Push branch + open GitHub PR via gh CLI
+└── references/
+    ├── original-specification.md   # Preserved design document
+    ├── phase-details.md            # Full subagent prompts and fallback commands
+    ├── spec-template.md            # Template for functional specs
+    ├── plan-template.md            # Template for implementation plans
+    └── pr-body-template.md         # Template for PR descriptions
 ```
-
-The `spec/` directory holds the authoritative design document. It covers:
-
-- The distinction between Skills, Flow Skills, and Plugins in Kimi Code CLI.
-- Prerequisites (GitHub MCP Server, optional Jira MCP Server, `gh` CLI).
-- The intended directory layout once implemented.
-- A 7-phase execution architecture (Ticket Read → Branch Setup → Functional Spec → Implementation Plan → Implementation → Review → Commit + PR).
-- Draft contents for `SKILL.md`, `plugin.json`, and helper shell scripts (`create_branch.sh`, `open_pr.sh`).
-- Installation and invocation examples.
-- Troubleshooting matrix.
 
 ## Technology Stack
 
@@ -38,23 +39,19 @@ Because this is a Kimi Code extension, the "runtime" is the Kimi CLI itself. The
 
 There is **no** `pyproject.toml`, `package.json`, `Cargo.toml`, `Makefile`, or equivalent traditional build manifest. The project does not compile to a binary or publish to a language package registry.
 
-## Intended Architecture (Per Spec)
+## Installation
 
-Once implemented, the artifact should be installable at:
-
-```
-~/.kimi/plugins/ivan/
-├── plugin.json          # Tool declarations
-├── SKILL.md             # Flow skill with Mermaid diagram
-├── config.json          # Credential injection template (optional)
-└── scripts/
-    ├── create_branch.sh # Idempotent branch creation
-    └── open_pr.sh       # PR creation via gh CLI
+Local path install (already tested):
+```bash
+kimi plugin install .
 ```
 
-A skill-only variant can live at `~/.config/agents/skills/ivan/SKILL.md` for compatibility with Claude Code, Codex CLI, and Kiro.
+Versioned install via Git URL:
+```bash
+kimi plugin install https://github.com/<user>/ivan-skill.git@v1.2.0
+```
 
-### 7-Phase Flow
+## 7-Phase Flow
 
 1. **Read Ticket** — Dispatch subagent to summarize a GitHub issue or Jira ticket.
 2. **Branch Setup** — Create and push a feature branch (`ivan/issue-N-slug`).
@@ -71,16 +68,8 @@ Human checkpoints exist after Phases 1, 3, 4, and 7.
 ### Build
 There is no build step. Files are copied as-is into the Kimi plugins directory.
 
-### Installation (Manual)
-```bash
-mkdir -p ~/.kimi/plugins/ivan/scripts
-# Copy plugin.json, SKILL.md, and scripts/*.sh into place
-chmod +x ~/.kimi/plugins/ivan/scripts/*.sh
-kimi plugin install ~/.kimi/plugins/ivan
-```
-
 ### Testing
-No automated unit test suite exists. The spec recommends smoke-testing after any `kimi` CLI update by running:
+No automated unit test suite exists. Smoke-test after any `kimi` CLI update by running:
 ```
 /flow:ivan implement github issue 1 in <test-repo>
 ```
@@ -103,17 +92,3 @@ kimi plugin install https://github.com/<user>/ivan-skill.git@v1.2.0
 - The `plugin.json` tools invoke shell scripts that run `git` and `gh` commands. Do not pass unsanitized user input directly into shell commands.
 - MCP server tokens (`GITHUB_PERSONAL_ACCESS_TOKEN`, `JIRA_API_TOKEN`) are injected via environment variables at the MCP server level, not stored inside this repository.
 - The `config.json` mentioned in the spec is a template only; real credentials should never be committed.
-
-## What Does Not Exist Yet
-
-If you are asked to modify code, be aware that the following are still conceptual:
-
-- `plugin.json`
-- `SKILL.md`
-- `scripts/create_branch.sh`
-- `scripts/open_pr.sh`
-- `scripts/jira_transition.sh`
-- `docs/ivan/specs/` and `docs/ivan/plans/` directories
-- Any CI/CD pipeline
-
-The single source of truth for all planned behavior is `spec/Ivan  Building a Full Dev-Cycle Skill for Kimi Code.md`.
