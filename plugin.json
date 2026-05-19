@@ -1,7 +1,7 @@
 {
   "name": "ivan",
-  "version": "1.0.1",
-  "description": "Ivan full development cycle plugin — branch, spec, implement, PR",
+  "version": "2.0.0",
+  "description": "Ivan multi-skill plugin — flow orchestrator with dedicated skills for branch management, ticket reading, spec/plan writing, implementation, review, and PR",
   "tools": [
     {
       "name": "ivan_create_branch",
